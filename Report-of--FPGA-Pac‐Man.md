@@ -54,8 +54,8 @@ Total Pixels        1650          Total Lines          750
 Sync Polarity        pos          Sync Polarity        pos
 ```
 The Sync pulse signal only stays low during "Sync Width", and High at other pixels. The RGB signal can only be non-zero during "Active Pixels". The monitor will be scanned row by row, from left to right, top to bottom, as the picture has shown.
+![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/0499c875-86e9-4b87-952d-38765e4fe712)
 
-![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/c2840560-f624-4a72-9ac0-7cacb09c11a9)
 > Visualize VGA timing and HV sync pulse
 
 **Clocking**
@@ -85,9 +85,11 @@ Block refreshing:
   - Uses more memory (I mean a lot)
   - More complex addressing and loading
 
-![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/b63718d5-09e9-4f4e-b267-07cf0d5a7103)
+![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/a5216b74-5bc1-4f75-b180-10d0a86e652c)
 
 ### Cache
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/Display/board/board_display_cache.v) here
+
 The module has to combine and decode all the inputs from Pacs, Fruits, PacMan, Ghosts and Eaten Score, and read values inside ROMs, putting them into the correct position of the RAM, and can be loaded by Display RAM after finishing rendering. The structure is clear but due to those undone modules, some switches are empty and some inputs are unconnected.
 
 **Layers**
@@ -105,6 +107,7 @@ Layers are controlled by a finite state machine, which run tough all the pixels,
 Some specific signal is given, for example, the signal that indicates if the Pac exist: if exist, paste it, and if not, do nothing. Only the clock is given to the RAM to minimize wires, and ROMs have to decode the clock themselves. 
 
 ### ROM
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/tree/main/pacman/pacman.srcs/sources_1/new/Display/ROM) here
 
 **Memory Initialize**
 
@@ -145,4 +148,37 @@ The original color in most of the old arcade games are 8-bit RGB, 3 bit for red,
 000      082       173      255   B
 0         5         A         F
 ```
+
+**Details**
+
+Here's some details of some ROMs:
+
+***Map***
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/Display/board/map_ROM.v) here
+
+The Map have 34 different types of tile, which is given with number 0 to 33, stored in a 28 x 31 array, and each tile is an 8 x 8 tile, with only colored or black stored in it.
+```
+00: empty       08: ┘           16: ╝           24: ]           32: ║ right 
+01: ┌ outer     09: ╔ outer     17: ╒           25: ─ top       33: gate
+02: ┐           10: ╗           18: ╕           26: ─ bottom    
+03: └           11: ╚           19: ╓           27: │ left      
+04: ┘           12: ╝           20: ╖           28: │ right     
+05: ┌ inner     13: ╔ sharp     21: ╙           29: ═ top       
+06: ┐           14: ╗           22: ╜           30: ═ bottom
+07: └           15: ╚           23: [           31: ║ left
+```
+This step is done automatically, regardless of any input from other modules, except the refresh signal which trigger the whole system when new frame is needed, which is at 60Hz.
+
+***Pacs***
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/pac/pac.v) here
+
+There's 244 Pacs in the map, including 4 energizers, which flashes in the frequency of 8Hz (4 cycles a sec). The cache will get the existence of the pac from a 244 elements long array.
+
+***Ghost***
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/Display/board/ghost_ROM.v) here
+
+When the frightened mode is going to end, the ghosts will flash at a frequency of 4Hz (2 cycles a sec). The flash frame starting is independent from the position of ghosts and the animation frame, and the animation frame is independent from the position of ghosts, with the frequency of 4Hz.
+
+### Random Generator
+> See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/random_generator/random_generator.v) here
 
