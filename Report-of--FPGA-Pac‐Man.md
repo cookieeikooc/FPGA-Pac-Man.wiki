@@ -25,4 +25,34 @@ Even with the new assignment and some tasks discarded, we still cannot present a
 
 ## Modules
 ### VGA
+**Why We Choose 720p**
+
 Unlike those 4:3 CRT monitor that had been widely used from 70s to early 2000, most of the monitors nowadays are 16:9, and mostly FHD or 4K. Due to the clock speed limit (1080p need the clock speed of 148.5 MHz, Which exceed the 100 MHz clock speed of the FPGA) and limited RAM size, we discover that the 720p (HD) is the most suitable choice for us, since it uses the clock speed at 74.25 MHz.
+
+How Does VGA Work
+
+VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information provided, the code block shows the sync pulse of 720p 60Hz:
+```
+Name         1280x720p60          Pixel Clock       74.250 MHz            Active Pixels    921,600
+Standard       CTA-770.3          TMDS Clock       742.500 MHz            Data Rate           1.78 Gbps
+VIC                    4          Pixel Time          13.5 ns ±0.5%       Frame Memory (Kbits)
+Short Name          720p          Horizontal Freq.  45.000 kHz            8-bit Memory      7,200
+Aspect Ratio        16:9          Line Time           22.2 μs             12-bit Memory     10,800
+                                  Vertical Freq.    60.000 Hz             24-bit Memory     21,600 
+                                  Frame Time          16.7 ms             32-bit Memory     28,800
+
+Horizontal Timings                Vertical Timings
+Active Pixels       1280          Active Lines         720
+Front Porch          110          Front Porch            5
+Sync Width            40          Sync Width             5
+Back Porch           220          Back Porch            20
+Blanking Total       370          Blanking Total        30
+Total Pixels        1650          Total Lines          750
+Sync Polarity        pos          Sync Polarity        pos
+```
+
+![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/af2030dd-8864-4afa-9994-d4a3257bae0e)
+
+
+
+
