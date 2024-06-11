@@ -32,7 +32,7 @@ Unlike those 4:3 CRT monitor that had been widely used from 70s to early 2000, m
 
 How Does VGA Work
 
-VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information [provided](https://projectf.io/posts/video-timings-vga-720p-1080p/), the code block shows the sync pulse of 720p 60Hz:
+VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information [provided](https://projectf.io/posts/video-timings-vga-720p-1080p/), the code block shows the sync timing of 720p 60Hz:
 ```
 Name         1280x720p60          Pixel Clock       74.250 MHz            Active Pixels    921,600
 Standard       CTA-770.3          TMDS Clock       742.500 MHz            Data Rate           1.78 Gbps
@@ -54,6 +54,7 @@ Sync Polarity        pos          Sync Polarity        pos
 The Sync pulse signal only stays low during "Sync Width", and High at other pixels. The RGB signal can only be non-zero during "Active Pixels". The monitor will be scanned row by row, from left to right, top to bottom, as the picture has shown.
 
 ![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/c2840560-f624-4a72-9ac0-7cacb09c11a9)
+> Visualize VGA timing and HV sync pulse
 
 
 
