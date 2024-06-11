@@ -187,4 +187,18 @@ In order to rebuild the original arcade vibes, we need to simulate the random bi
 
 > Also see the [assembly code](https://pastebin.com/80zu44Eu)
 
+## Trial and error
 
+### $readmem to set up a 2D unpacked array
+I was trying to set up a ROM that is a 2D unpacked array, but the synthesis did not work. After checking Documentations, I still cannot find the reason why. So I turned to the Xilinx [community](https://support.xilinx.com/s/?language=en_US) for help. I got the [answers](https://support.xilinx.com/s/question/0D54U00008OJ1cySAD/is-it-possible-to-use-readmemh-to-set-up-a-2d-unpacked-array?language=en_US) after a few days of waiting, 
+
+1. **Is it possible to use `$readmemh` to read a .mem file to a unpacked 2D array?**
+
+     No, the memory can only be linear unpacked, so I have to combine rows and cols to be able to achieve the same functionality, and uses address as `{row, col}` to locate the specific element.
+
+2. **Is whitespaces allowed for index spacing?**
+
+     The comment give me some code and ask me to test them myself, and the answer is yes. Though the documentation says "There must be as many lines in the external data file as there are rows in the RAM array. An insufficient number of lines is flagged", but the truth is, no matter how many whitespaces is used to separate elements, the ROM works just fine. 
+
+### RAM Method
+Each module had done the synthesis successfully individually, but after I connect my modules and module provided by my group member, the synthesis errors occurred, and as I checked the Log, trying to figure things out, I discovered more critical errors, some modules didn't act as RAMs but being dissolved into registers. This was not what I would like to see because it took up 666644 registers. I've tried to ask [question](https://support.xilinx.com/s/question/0D54U00008SjrFYSAZ/solved-ignoring-malformed-readmem-task?language=en_US) on the community 
