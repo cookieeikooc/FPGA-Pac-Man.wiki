@@ -101,4 +101,34 @@ As different objects being "paste" onto the cache, there would be some layering 
 
 Layers are controlled by a finite state machine, which run tough all the pixels, the rendering time is decided by the clock speed. The clock speed should be carefully calculate to ensure that all the circuit would be able to finish their tasks in a clock cycle, and practical tests is also needed. 
 
+**ROM Reading**
+Some specific signal is given, for example, the signal that indicates if the Pac exist: if exist, paste it, and if not, do nothing. Only the clock is given to the RAM to minimize wires, and ROMs have to decode the clock themselves. 
+
+### ROM
+
+**Memory Initialize**
+
+Vivado has provide [a synthesis method](https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Specifying-RAM-Initial-Contents-in-an-External-Data-File) that can use initial block and `$readmem` to include the memory value in the bitstream, and write into its block RAM. To deal with the large number of data in different forms, here comes the C++ files. I use these code to help me convert number between forms, because the `$readmem` method can only uses either Binary or Hexadecimal, and you can't mix both. But in the most circumstances I prefer using Decimal since it's easy for people to understand, so the C++ code basically just read the file and convert the data into Binary. By doing so I can avoid human errors and uses less time to achieve the same goal. Here is an quick view of a part of the Ghost's ROM
+```
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0
+0 0 0 0 1 1 1 1 1 1 1 1 0 0 0 0
+0 0 0 1 1 1 1 1 1 1 1 1 1 0 0 0
+0 0 1 1 1 3 3 1 1 1 1 3 3 1 0 0
+0 0 1 1 3 3 3 3 1 1 3 3 3 3 0 0
+0 0 1 1 3 3 2 2 1 1 3 3 2 2 0 0
+0 1 1 1 3 3 2 2 1 1 3 3 2 2 1 0
+0 1 1 1 1 3 3 1 1 1 1 3 3 1 1 0
+0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0
+0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0
+0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0
+0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0
+0 1 1 0 1 1 1 0 0 1 1 1 0 1 1 0
+0 1 0 0 0 1 1 0 0 1 1 0 0 0 1 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+```
+
+**Tilemapping**
+
+In order to minimize ROM usage, instead of store data in 12-bit RGB for each element, I decided to store simple value inside ROMs and each value has a corresponding color. As I dig into the graphics of old arcade games, they also uses the similar method called "Tilesets", which is a cleaver systematic way of storing and decoding graphics. It basically just store the pixels in each graph as 2-bit number, and some 8-bit color templates correspond to the 2-bit number. Selecting different templates and different graph can generate graphics needed. The [website](https://www.retrogamedeconstructionzone.com/2020/01/graphics-in-early-arcade-games-tilemaps.html) has provided more fun history and working details.
 
