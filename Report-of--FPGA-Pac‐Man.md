@@ -71,14 +71,18 @@ There's two way to achieve this, one is a cache that only stores one row of data
 Row refreshing:
 - Pros:
   - Uses less memory
+  - easy to construct
 - Cons:
   - May have some time wasted
   - Setup time may being insufficient
+  - Insufficient loading time (need to run under fast clock speed)
 
 Block refreshing:
 - Pros:
   - More setup time (as the picture below has shown)
-  - 
+- Cons:
+  - Uses more memory (I mean a lot)
+  - More complex addressing and loading
 
 ![Row refresh](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/1475c0f6-63e7-409c-96f0-fb2c2a8b4e55)
 
