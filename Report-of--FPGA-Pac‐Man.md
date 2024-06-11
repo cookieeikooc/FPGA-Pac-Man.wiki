@@ -13,10 +13,12 @@ Software:
 - [Xcode](https://developer.apple.com/xcode/) (C++ for data management)
 
 ## Work Assignment and Design Structure
-Just two days before the demonstration day, one group member told me that he hasn't finish the code (only half finished), and the other said that he has done nothing on the last day. I have to reassign the whole process and pick up some of the undone tasks, contacting the TA for overdue request. The design structure and the work assignment of the project is shown below:
+Just two days before the demonstration day, one group member told me that he hasn't finish the code (only half finished), and the other said that he has done nothing on the last day. I have to reassign the whole process and pick up some of the undone tasks, contacting the TA for overdue request. Eventually a group member just disappear and the task was left undone though I've tried to cover up all their tasks. The design structures and the work assignment of the project is shown below:
 
-![Untitled Diagram drawio](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/9e7d9567-fc3e-43dc-aa58-98fca87ce2da)
+![original design structures](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/9e7d9567-fc3e-43dc-aa58-98fca87ce2da)
+> Original
 
-![Untitled Diagram drawio (1)](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/53d25ec1-ac90-442e-b6d0-9735f26b206a)
+![reassigned design structures](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/53d25ec1-ac90-442e-b6d0-9735f26b206a)
+> Reassigned
 
-
+Even with the new assignment and some tasks discarded, we still cannot present a playable game on screen. The one last piece of the project, PacMan was given four days before due day, I don't have enough time to fix all synthesis errors which had never shown before as I connect all modules together. The synthesis errors and debug details is provided at Synthesis Errors.
