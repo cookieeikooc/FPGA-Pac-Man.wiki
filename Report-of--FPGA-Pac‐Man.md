@@ -91,6 +91,7 @@ Block refreshing:
 The module has to combine and decode all the inputs from Pacs, Fruits, PacMan, Ghosts and Eaten Score, and read values inside ROMs, putting them into the correct position of the RAM, and can be loaded by Display RAM after finishing rendering. The structure is clear but due to those undone modules, some switches are empty and some inputs are unconnected.
 
 **Layers**
+
 As different objects being "paste" onto the cache, there would be some layering issue, which means that we have to decide which is above which and should be done by specific sequences. In order to minimize the rendering time, only a small block of cache is updated but the whole RAM if possible. The table below shows the layers arrangement and pixels numbers to the corresponding layers.
 
 |           | Map   | Pac   | Fruit   | PACMAN  | BLINKY  | PINKY   | INKY    | CLYDE   | SCORE   |
@@ -98,6 +99,6 @@ As different objects being "paste" onto the cache, there would be some layering 
 | Form (px) | 8 x 8 | 8 x 8 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 |
 | Num of px | 55552 | 15616 | 256     | 256     | 256     | 256     | 256     | 256     | 256     |
 
-
+Layers are controlled by a finite state machine, which run tough all the pixels, the rendering time is decided by the clock speed. The clock speed should be carefully calculate to ensure that all the circuit would be able to finish their tasks in a clock cycle, and practical tests is also needed. 
 
 
