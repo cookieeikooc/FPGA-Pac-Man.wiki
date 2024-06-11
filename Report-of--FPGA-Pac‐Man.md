@@ -1,3 +1,4 @@
+> Having best reading experience using Github dark theme
 # Introduction
 You may not heard of this name, but you must have seen this game before. A Yellow PacMan eating dots, and four ghosts chasing after, with the signature "Wakka wakka" sound. Pac-Man is one of the most famous and best-selling video game in history. Pac-Man first appeared in 1980, Japan, as an arcade game. As the game started it's journey in America, it quickly went viral across the states, and became the most popular game in the 80s. We are now trying to simulate the original 80s arcade version of Pac-Man on the Nexys 4 DDR, which is a development board using the Artix-7™ FPGA from Xilinx®. The whole development process is very tough. With irresponsible and unproductive group members, it's barely possible to make every thing done all by myself, even though I've put all my effort, sacrificing my sleep time and my mental health.
 
@@ -31,7 +32,7 @@ Unlike those 4:3 CRT monitor that had been widely used from 70s to early 2000, m
 
 How Does VGA Work
 
-VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information provided, the code block shows the sync pulse of 720p 60Hz:
+VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information [provided](https://projectf.io/posts/video-timings-vga-720p-1080p/), the code block shows the sync pulse of 720p 60Hz:
 ```
 Name         1280x720p60          Pixel Clock       74.250 MHz            Active Pixels    921,600
 Standard       CTA-770.3          TMDS Clock       742.500 MHz            Data Rate           1.78 Gbps
@@ -50,9 +51,9 @@ Blanking Total       370          Blanking Total        30
 Total Pixels        1650          Total Lines          750
 Sync Polarity        pos          Sync Polarity        pos
 ```
+The Sync pulse signal only stays low during "Sync Width", and High at other pixels. The RGB signal can only be non-zero during "Active Pixels". The monitor will be scanned row by row, from left to right, top to bottom, as the picture has shown.
 
-![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/af2030dd-8864-4afa-9994-d4a3257bae0e)
-
+![VGA Sync](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/c2840560-f624-4a72-9ac0-7cacb09c11a9)
 
 
 
