@@ -27,6 +27,7 @@ Even with the new assignment and some tasks discarded, we still cannot present a
 ## Modules
 ### VGA
 > See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/VGA/VGA.v) here
+
 **Why We Choose 720p**
 
 Unlike those 4:3 CRT monitors that had been widely used from 70s to early 2000, most of the monitors nowadays are 16:9, and mostly FHD or 4K. Due to the clock speed limit (1080p needs the clock speed at 148.5 MHz, which exceeds the 100 MHz clock speed of the FPGA) and limited RAM size, we discover that the 720p (HD) is the most suitable choice for us, since it uses the clock speed at 74.25 MHz.
@@ -84,5 +85,6 @@ Block refreshing:
   - Uses more memory (I mean a lot)
   - More complex addressing and loading
 
-![Row refresh](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/1475c0f6-63e7-409c-96f0-fb2c2a8b4e55)
+![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/b63718d5-09e9-4f4e-b267-07cf0d5a7103)
+
 
