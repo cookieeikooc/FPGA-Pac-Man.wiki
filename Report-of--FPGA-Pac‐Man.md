@@ -130,5 +130,19 @@ Vivado has provide [a synthesis method](https://docs.amd.com/r/en-US/ug901-vivad
 
 **Tilemapping**
 
-In order to minimize ROM usage, instead of store data in 12-bit RGB for each element, I decided to store simple value inside ROMs and each value has a corresponding color. As I dig into the graphics of old arcade games, they also uses the similar method called "Tilesets", which is a cleaver systematic way of storing and decoding graphics. It basically just store the pixels in each graph as 2-bit number, and some 8-bit color templates correspond to the 2-bit number. Selecting different templates and different graph can generate graphics needed. The [website](https://www.retrogamedeconstructionzone.com/2020/01/graphics-in-early-arcade-games-tilemaps.html) has provided more fun history and working details.
+In order to minimize ROM usage, instead of storing data in 12-bit RGB for each element, I decided to store simple value inside ROMs and each value has a corresponding color. As I dig into the graphics of some old arcade games, they also uses the similar method called "Tilesets", which is a cleaver systematic way of storing and decoding graphics. "Tiles" is a block of pixels (mostly 8 x 8 or 16 x 16). It basically just stores the pixels in each graph as 2-bit number, and some 8-bit RGB templates correspond to the 2-bit number. Selecting different templates and different graph can generate graphics needed. The [website](https://www.retrogamedeconstructionzone.com/2020/01/graphics-in-early-arcade-games-tilemaps.html) has provided more fun history and working details.
+
+![Assets/Palettes](https://www.spriters-resource.com/resources/sheets/156/159361.png?updated=1628406045)
+> Picture from [The Spriters Resource](https://www.spriters-resource.com/arcade/pacman/sheet/159361/)
+
+**Color Bit Depth**
+The original color in most of the old arcade games are 8-bit RGB, 3 bit for red, 3 bit for green and 1 bit for blue. I only have the original color palette in PNG, which is 8-bit for each color, so I have to compress the 0 to 255 color range to 8-bit RGB, and then expand it to 12-bit color for the VGA output. As the code block below has shown, we have to approximate the color when expanding from 8-bit to 12-bit.
+
+```
+0   2   4   6     9   B   D   F
+000 033 071 128 151 183 222 255   R
+000 033 071 128 151 183 222 255   G
+000      082       173      255   B
+0         5         A         F
+```
 
