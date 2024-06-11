@@ -32,7 +32,7 @@ Even with the new assignment and some tasks discarded, we still cannot present a
 
 Unlike those 4:3 CRT monitors that had been widely used from 70s to early 2000, most of the monitors nowadays are 16:9, and mostly FHD or 4K. Due to the clock speed limit (1080p needs the clock speed at 148.5 MHz, which exceeds the 100 MHz clock speed of the FPGA) and limited RAM size, we discover that the 720p (HD) is the most suitable choice for us, since it uses the clock speed at 74.25 MHz.
 
-How Does VGA Work
+**How Does VGA Work**
 
 VGA is a analog [RGBHV](https://en.wikipedia.org/wiki/Component_video#RGB_analog_component_video) video port. The FPGA board provide a 12-bit digital RGB to analog circuit. we only have to deal with the Vertical Sync and Horizontal Sync signals, and different resolution and frame rate has different Sync pulse. As the information [provided](https://projectf.io/posts/video-timings-vga-720p-1080p/), the code block shows the sync timing of 720p 60Hz:
 ```
@@ -67,7 +67,7 @@ The clock speed of 720p is 74.25 MHz, in order to generate it from 100 MHz clock
 **Display Workflow**
 When constructing the structure of display, I immediately realized that the non-active pixels of the display array is not sufficient for the RAM to setup multiple frame, so I decided to design a cache system that precalculate the display output and store it in the cache even during active time, and the display RAM will load data in the cache during non-active period. 
 
-There's two way to achieve this, one is a cache that only stores one row of data and loaded at the h-sync active low, the other is  a cache that stores the bigger parts of the display and loaded at v-sync active low. There're some pros and cons here.
+There's two way to achieve this, one is a cache that only stores one row of data and loaded at the h-sync active low, the other is  a cache that stores the bigger parts of the display and loaded at v-sync active low. Some pros and cons are listed here.
 
 Row refreshing:
 - Pros:
@@ -86,5 +86,18 @@ Block refreshing:
   - More complex addressing and loading
 
 ![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/b63718d5-09e9-4f4e-b267-07cf0d5a7103)
+
+### Cache
+The module has to combine and decode all the inputs from Pacs, Fruits, PacMan, Ghosts and Eaten Score, and read values inside ROMs, putting them into the correct position of the RAM, and can be loaded by Display RAM after finishing rendering. The structure is clear but due to those undone modules, some switches are empty and some inputs are unconnected.
+
+**Layers**
+As different objects being "paste" onto the cache, there would be some layering issue, which means that we have to decide which is above which and should be done by specific sequences. In order to minimize the rendering time, only a small block of cache is updated but the whole RAM if possible. The table below shows the layers arrangement and pixels numbers to the corresponding layers.
+
+|           | Map   | Pac   | Fruit   | PACMAN  | BLINKY  | PINKY   | INKY    | CLYDE   | SCORE   |
+| --------- | ----- | ----- | ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Form (px) | 8 x 8 | 8 x 8 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 | 16 x 16 |
+| Num of px | 55552 | 15616 | 256     | 256     | 256     | 256     | 256     | 256     | 256     |
+
+
 
 
