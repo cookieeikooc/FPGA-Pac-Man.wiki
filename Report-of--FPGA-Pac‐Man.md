@@ -222,4 +222,4 @@ Full [Repository](https://github.com/cookieeikooc/FPGA-Pac-Man/tree/main)
 Members and Logs:
 - [李秉諭 112511033](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/bing_log.md)
 - [劉秀勇 112511229](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/lawxiuyong_Yong_work_diary.txt)
-- 李和謙 (no Log file attatched)
+- [李和謙 112511156](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/%E6%9D%8E%E5%92%8C%E8%AC%99%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%AA%8C.docx)
