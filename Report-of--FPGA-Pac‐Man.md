@@ -85,7 +85,8 @@ Block refreshing:
   - Uses more memory (I mean a lot)
   - More complex addressing and loading
 
-![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/a5216b74-5bc1-4f75-b180-10d0a86e652c)
+![cache](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/8bfdde7d-807d-406e-84d2-a5b8ab69822d)
+
 
 ### Cache
 > See the Verilog [code](https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/Display/board/board_display_cache.v) here
@@ -149,7 +150,12 @@ The original color in most of the old arcade games are 8-bit RGB, 3 bit for red,
 0         5         A         F
 ```
 
-**Details**
+**Timing**
+
+To avoid unstable signal, I use negedge to reset, alter between states and change RAM's address, and posedge for data to load. The timing diagram shows the design of state machine and ROM accessing.
+![time dia 1](https://github.com/cookieeikooc/FPGA-Pac-Man/assets/160454617/ea2b5de0-7394-4779-8c3b-f15ada74949f)
+
+**Modules Details**
 
 Here's some details of some ROMs:
 
@@ -206,3 +212,4 @@ Each module had done the synthesis successfully individually, but after I connec
 So I asked a retired engineer for help. He suggest that I can use a memory [IP](https://www.xilinx.com/products/intellectual-property/block_memory_generator.html) to manage my RAMs and ROMs, but this method would take a bunch of time but I only had 2 days left. So we discovered another way, he found the specific [way](https://fpga.eetrend.com/blog/2023/100574582.html) for Vivado to know that I want to use the block RAM on board instead of the registers. But the same error Log "`WARNING: [Synth 8-2898] ignoring malformed $readmem task: invalid memory name`" still remained. 
 
 After few hours of trails and discussions, he suggested that "how about setting the bit width to [0:0] instead of nothing", and it works! We found a synthesis bug of Vivado. But now some of the RAMs and ROMs still need modification to prompt Vivado to synthesize RAM but registers, and it's a big change. Unfortunately I don't have enough time to get every file changed, and another synthesis error still remains. It even located a line in my [code]((https://github.com/cookieeikooc/FPGA-Pac-Man/blob/main/pacman/pacman.srcs/sources_1/new/Display/output_display_array.v)) that doesn't even exist. 
+
